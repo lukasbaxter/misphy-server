@@ -30,7 +30,7 @@ def scan():
                 index = parts[-2]
                 title = parts[-1].rsplit(".", 1) [0]
                 extension = parts[-1].rsplit(".", 1) [1]
-                path = os.path.join(library, artist, album, track)
+                path = os.path.join(artist, album, track)
                 records.append([artist, album, index, title, extension, path])
                 
     return records

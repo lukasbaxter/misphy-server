@@ -5,3 +5,10 @@
 .search-results {
   color: aqua;
 }
+
+.player-toggle {
+  margin: 12px;
+  width: 100px;
+  height: 100px;
+  background-color: white;
+}

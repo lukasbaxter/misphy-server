@@ -4,7 +4,11 @@ import pprint
 import sys
 import time
 import logging
+
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
+from fastapi.middleware.cors import CORSMiddleware
+
 
 from colorama import Fore, Back, Style
 from time import sleep
@@ -20,6 +24,8 @@ logprefix_cogheck = Fore.LIGHTGREEN_EX + "COG:" + Fore.WHITE
 
 
 app = FastAPI()
+app.mount("/static", StaticFiles(directory=library), name="static")
+
 db = "misphy.db"
 
 connection = None
@@ -55,11 +61,14 @@ def updateDB():
 
 # SELECT * FROM music WHERE track_artist LIKE "%<query>%" OR track_title LIKE "%<query>%"
 
-
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"]
+)
 @app.get("/api/v1/search")
 async def search(query: str = None):
     cursor.execute("""
-        SELECT * FROM music WHERE track_title LIKE ? OR track_artist LIKE ?
+        SELECT * FROM music WHERE track_title LIKE ? OR track_artist LIKE ? LIMIT 3
     """, ["%" + query + "%"]*2)
     return cursor.fetchall()
 
